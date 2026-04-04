@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!--
+  Jellyfin for Kodi — settings.xml template
+  Add-on: plugin.video.jellyfin (official Jellyfin Kodi add-on)
+  Install from: https://repo.jellyfin.org/kodi/
+
+  Copy to: ~/.kodi/userdata/addon_data/plugin.video.jellyfin/settings.xml
+  Then run Kodi and sign in to complete setup (the add-on will ask for credentials).
+
+  NOTE: Most settings are set via the Kodi UI after install.
+        This file sets sensible defaults for Pi 4 on a local network.
+-->
+<settings>
+  <!-- Server URL — REPLACE with your Jellyfin server IP/hostname -->
+  <setting id="server_id"></setting>
+
+  <!-- Sync settings — reduce initial load on Pi 4 -->
+  <setting id="syncDuration">1</setting>        <!-- 1 = sync only new/changed -->
+  <setting id="enableSyncQueue">true</setting>
+
+  <!-- Direct play — use whenever possible (avoids Pi transcoding) -->
+  <setting id="directStream">true</setting>
+  <setting id="directPlay">true</setting>
+
+  <!-- Transcoding fallback — only when codec unsupported -->
+  <setting id="transcode">true</setting>
+  <setting id="transcodeH265">false</setting>   <!-- Pi 4 can decode H.265 natively -->
+
+  <!-- Artwork caching -->
+  <setting id="artwork">true</setting>
+  <setting id="fanart">true</setting>
+
+  <!-- Notifications for new items -->
+  <setting id="newContent">true</setting>
+
+  <!-- SSL -->
+  <setting id="ssl_cert_verification">true</setting>
+</settings>

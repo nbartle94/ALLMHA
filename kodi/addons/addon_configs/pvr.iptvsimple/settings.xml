@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!--
+  PVR IPTV Simple Client — settings.xml
+  Configured for slugguy's Australian IPTV playlist
+
+  slugguy's IPTV AU:
+    GitHub: https://github.com/slugguy/sluyguy-iptv-au
+    M3U URL: see README at that repo for the current playlist URL
+
+  Copy to: ~/.kodi/userdata/addon_data/pvr.iptvsimple/settings.xml
+  Then enable the add-on in Kodi: Add-ons > My Add-ons > PVR clients > PVR IPTV Simple Client
+-->
+<settings version="2">
+  <!-- === M3U Playlist source === -->
+  <!-- Set m3uPathType to 1 for remote URL, 0 for local file -->
+  <setting id="m3uPathType" default="true">1</setting>
+
+  <!-- REPLACE THIS with the actual slugguy AU playlist URL -->
+  <!-- Check https://github.com/slugguy/sluyguy-iptv-au for current URL -->
+  <setting id="m3uUrl">https://raw.githubusercontent.com/slugguy/sluyguy-iptv-au/main/au.m3u8</setting>
+
+  <!-- Local M3U file path (used if m3uPathType=0) -->
+  <setting id="m3uPath"></setting>
+
+  <!-- Cache the playlist locally (recommended) -->
+  <setting id="m3uCache" default="true">true</setting>
+
+  <!-- Auto-refresh interval in hours (0 = on Kodi start only) -->
+  <setting id="startNum" default="true">1</setting>
+  <setting id="m3uRefreshMode">2</setting>         <!-- 2 = interval -->
+  <setting id="m3uRefreshIntervalMins">720</setting> <!-- 12 hours -->
+
+  <!-- === EPG / Electronic Programme Guide === -->
+  <!-- slugguy's EPG XML URL (check repo for current URL) -->
+  <setting id="epgPathType" default="true">1</setting>
+  <setting id="epgUrl">https://raw.githubusercontent.com/slugguy/sluyguy-iptv-au/main/au.xml.gz</setting>
+  <setting id="epgPath"></setting>
+  <setting id="epgCache" default="true">true</setting>
+
+  <!-- Days of EPG to load -->
+  <setting id="epgDays" default="true">3</setting>
+
+  <!-- === Channel groups === -->
+  <setting id="useM3uGroupNameAsCategory" default="true">false</setting>
+  <setting id="numberOfStreams" default="true">1</setting>
+
+  <!-- === Timeshift (optional, requires storage) === -->
+  <setting id="timeshiftEnabled" default="true">false</setting>
+
+  <!-- === Logos === -->
+  <!-- Download channel logos from M3U tvg-logo tags -->
+  <setting id="logoFromEpg" default="true">1</setting>
+</settings>

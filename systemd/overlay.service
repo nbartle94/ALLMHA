@@ -1,0 +1,30 @@
+[Unit]
+Description=OpenClaw Display Overlay Service (FastAPI + pygame)
+Documentation=https://github.com/nbartle94/allmha
+After=graphical.target network.target
+Wants=graphical.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__REPO_DIR__
+# DISPLAY must be set so pygame can connect to X11
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=__HOME__/.Xauthority
+Environment=PATH=__REPO_DIR__/venv/bin:/usr/local/bin:/usr/bin:/bin
+Environment=OVERLAY_PORT=7777
+Environment=SDL_VIDEODRIVER=x11
+EnvironmentFile=-__REPO_DIR__/.env
+ExecStart=__REPO_DIR__/venv/bin/uvicorn \
+    overlay.server:app \
+    --host 0.0.0.0 \
+    --port 7777 \
+    --workers 1 \
+    --log-level info
+Restart=on-failure
+RestartSec=10
+# Give X11 time to start before launching (openbox autostart also handles this)
+ExecStartPre=/bin/sleep 8
+
+[Install]
+WantedBy=graphical.target

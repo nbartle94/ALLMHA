@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Kodi advancedsettings.xml — Tuned for Raspberry Pi 4 (4GB/8GB)
+  Copy to: ~/.kodi/userdata/advancedsettings.xml
+  Docs: https://kodi.wiki/view/Advancedsettings.xml
+-->
+<advancedsettings version="1.0">
+
+  <!-- ======================================================
+       CACHING — increase buffers for smooth network playback
+       Jellyfin streams benefit from larger read buffers
+  ====================================================== -->
+  <cache>
+    <!-- Total cache size in bytes (100MB) -->
+    <buffermode>1</buffermode>           <!-- 0=cache all, 1=cache network, 2=cache local, 3=off -->
+    <memorysize>104857600</memorysize>   <!-- 100 MB -->
+    <readfactor>4.0</readfactor>         <!-- Read-ahead multiplier -->
+  </cache>
+
+  <!-- ======================================================
+       VIDEO — Pi 4 hardware decoder limits
+  ====================================================== -->
+  <video>
+    <!-- Disable overscan compensation (TV handles it) -->
+    <fullscreenmode>1</fullscreenmode>
+
+    <!-- Seek step in seconds for skip-forward/back -->
+    <smallstepbackjump>10</smallstepbackjump>
+
+    <!-- Limit thumbnail generation (saves CPU during scanning) -->
+    <fanartres>1080</fanartres>
+    <thumbnailsize>512</thumbnailsize>
+
+    <!-- Don't pause on video start (smooth) -->
+    <pauseafterrefreshchange>0</pauseafterrefreshchange>
+
+    <!-- Sync playback to display refresh rate -->
+    <adjustrefreshrate>2</adjustrefreshrate>  <!-- 2 = always adjust -->
+
+    <!-- HEVC/H.265 hardware decode on Pi 4 via V4L2 -->
+    <usemediadecoder>1</usemediadecoder>
+  </video>
+
+  <!-- ======================================================
+       MUSIC
+  ====================================================== -->
+  <music>
+    <cleanonupdate>true</cleanonupdate>
+  </music>
+
+  <!-- ======================================================
+       GUI — reduce animations for smoother Pi 4 performance
+  ====================================================== -->
+  <gui>
+    <algorithmiccleaning>true</algorithmiccleaning>
+    <nofliptimeout>0</nofliptimeout>
+  </gui>
+
+  <!-- ======================================================
+       NETWORK — timeouts for Jellyfin/streaming add-ons
+  ====================================================== -->
+  <network>
+    <curlclienttimeout>30</curlclienttimeout>
+    <curllowspeedtime>20</curllowspeedtime>
+    <curlretries>2</curlretries>
+    <bandwidth>0</bandwidth>  <!-- 0 = unlimited -->
+  </network>
+
+  <!-- ======================================================
+       DATABASE — speed up library on Pi's SD/SSD
+  ====================================================== -->
+  <videodatabase>
+    <type>sqlite3</type>
+    <host>localhost</host>
+  </videodatabase>
+
+  <!-- ======================================================
+       LOGGING — set to 0 in production, 1 for debugging
+  ====================================================== -->
+  <loglevel>0</loglevel>
+
+</advancedsettings>

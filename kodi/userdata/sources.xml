@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  sources.xml — Kodi media source definitions
+  Copy to: ~/.kodi/userdata/sources.xml
+  Edit <path> entries to match your server IPs/shares.
+-->
+<sources>
+  <programs>
+    <default pathversion="1"/>
+  </programs>
+  <video>
+    <default pathversion="1"/>
+    <!-- Jellyfin (plugin handles this — add the add-on instead) -->
+    <!-- Local USB/NAS share example: -->
+    <!--
+    <source>
+      <name>NAS Movies</name>
+      <path pathversion="1">smb://192.168.1.100/media/movies/</path>
+      <allowsharing>true</allowsharing>
+    </source>
+    <source>
+      <name>NAS TV Shows</name>
+      <path pathversion="1">smb://192.168.1.100/media/tv/</path>
+      <allowsharing>true</allowsharing>
+    </source>
+    -->
+  </video>
+  <music>
+    <default pathversion="1"/>
+    <!--
+    <source>
+      <name>NAS Music</name>
+      <path pathversion="1">smb://192.168.1.100/media/music/</path>
+      <allowsharing>true</allowsharing>
+    </source>
+    -->
+  </music>
+  <pictures>
+    <default pathversion="1"/>
+    <!-- Immich is accessed via the Kodi Immich add-on or image overlay API -->
+  </pictures>
+  <files>
+    <default pathversion="1"/>
+  </files>
+  <games>
+    <default pathversion="1"/>
+  </games>
+</sources>

@@ -1,0 +1,26 @@
+[Unit]
+Description=ALLMHA AI Bridge (Home Assistant + AnythingLLM proxy)
+Documentation=https://github.com/nbartle94/allmha
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__REPO_DIR__
+Environment=PATH=__REPO_DIR__/venv/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=-__REPO_DIR__/.env
+ExecStart=__REPO_DIR__/venv/bin/gunicorn \
+    --bind 0.0.0.0:8080 \
+    --worker-class gthread \
+    --workers 1 \
+    --threads 4 \
+    --timeout 60 \
+    --access-logfile - \
+    --error-logfile - \
+    "main:app"
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
